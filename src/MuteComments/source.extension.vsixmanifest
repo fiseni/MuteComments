@@ -1,19 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011" xmlns:d="http://schemas.microsoft.com/developer/vsx-schema-design/2011">
   <Metadata>
-    <Identity Id="Pozitron.MuteComments" Version="1.0.0" Language="en-US" Publisher="Fati Iseni" />
+    <Identity Id="Pozitron.MuteComments" Version="1.0.0" Language="en-US" Publisher="Pozitron" />
     <DisplayName>Mute Comments</DisplayName>
     <Description xml:space="preserve">Hides comments in C# and Visual Basic: line comments, block comments and XML documentation comments, each with its own switch. A hidden comment collapses to a small marker; hover it to read the comment, expand it to edit.</Description>
     <MoreInfo>https://github.com/fiseni/MuteComments</MoreInfo>
+    <License>LICENSE.txt</License>
     <Icon>icon.png</Icon>
     <PreviewImage>preview.png</PreviewImage>
-    <Tags>comments, xml documentation, summary, outlining</Tags>
+    <Tags>comments;xml documentation;summary;outlining</Tags>
   </Metadata>
   <Installation>
-    <InstallationTarget Id="Microsoft.VisualStudio.Community" Version="[17.14,19.0)">
+    <InstallationTarget Id="Microsoft.VisualStudio.Community" Version="[18.0,19.0)">
       <ProductArchitecture>amd64</ProductArchitecture>
     </InstallationTarget>
-    <InstallationTarget Id="Microsoft.VisualStudio.Community" Version="[17.14,19.0)">
+    <InstallationTarget Id="Microsoft.VisualStudio.Community" Version="[18.0,19.0)">
       <ProductArchitecture>arm64</ProductArchitecture>
     </InstallationTarget>
   </Installation>

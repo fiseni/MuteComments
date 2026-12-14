@@ -3,8 +3,8 @@
 A Visual Studio extension that hides comments in C# and Visual Basic. Each hidden comment collapses to a
 small 💬 marker, so the code reads without the comment text.
 
-Built for and tested on Visual Studio 2026 (18.x). The manifest also allows Visual Studio 2022 17.14 and
-later, but that has not been tested.
+Built for and tested on Visual Studio 2026 (18.x), and installs only there. Visual Studio 2022 is not
+supported: the extension has not been tested on it.
 
 > [!NOTE]
 > The idea is based on the [NoComment](https://marketplace.visualstudio.com/items?itemName=3dGrabber.NoComment) extension, which is no longer maintained. This extension is a complete rewrite, with a different approach to hiding comments and a different user interface. Credit to the original author for the idea.
@@ -43,6 +43,10 @@ means that kind is hidden. The toolbar can be turned off under `View > Toolbars`
 
 A multi-line comment that starts at the beginning of a line, or after a tab, keeps its opening characters
 visible (`//💬`, `///💬`, `/*💬`).
+
+Comments are hidden through Visual Studio's outlining, so it has to be on. While outlining is stopped
+(`Edit > Outlining > Stop Outlining`, `Ctrl+M, Ctrl+P`) comments are shown whatever the switches say; they
+are hidden again as soon as outlining is restarted.
 
 Known gap: Visual Basic XML literals are not understood, so an apostrophe inside XML literal text is taken
 for the start of a comment.
@@ -85,7 +89,7 @@ cases (comment markers inside strings, interpolation holes, raw strings, `#regio
 - `dte.ps1` (dot-source it, then `Get-Dte <pid>`) gives automation access to that one instance, e.g.
   `$dte.ExecuteCommand('Edit.ToggleAllCommentHiding')`.
 - `capture-window.ps1` and `crop.ps1` take and crop a screenshot of that instance's window.
-- `make-icon.ps1` regenerates `Resources\Icon.png` and `Preview.png`.
+- `make-icon.ps1` regenerates `icon.png` and `preview.png` in the repository root.
 
 ## How it works
 
