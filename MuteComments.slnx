@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/_meta/">
+    <File Path=".editorconfig" />
+    <File Path=".gitattributes" />
+    <File Path=".gitignore" />
+    <File Path="clean.sh" />
+    <File Path="nuget.config" />
+    <File Path="README.md" />
+  </Folder>
+  <Project Path="src/MuteComments/MuteComments.csproj" />
+</Solution>

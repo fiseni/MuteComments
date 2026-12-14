@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CommandTable xmlns="http://schemas.microsoft.com/VisualStudio/2005-10-18/CommandTable" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <Extern href="stdidcmd.h" />
+  <Extern href="vsshlids.h" />
+
+  <Commands package="guidMuteCommentsPackage">
+    <Menus>
+      <Menu guid="guidMuteCommentsCmdSet" id="HideCommentsMenu" priority="0x0100" type="Menu">
+        <Parent guid="guidMuteCommentsCmdSet" id="EditMenuGroup" />
+        <Strings>
+          <ButtonText>Mute Comments</ButtonText>
+        </Strings>
+      </Menu>
+
+      <Menu guid="guidMuteCommentsCmdSet" id="HideCommentsToolbar" type="Toolbar">
+        <CommandFlag>DefaultDocked</CommandFlag>
+        <Strings>
+          <ButtonText>Mute Comments</ButtonText>
+          <CommandName>Mute Comments</CommandName>
+        </Strings>
+      </Menu>
+    </Menus>
+
+    <Groups>
+      <Group guid="guidMuteCommentsCmdSet" id="EditMenuGroup" priority="0x0600">
+        <Parent guid="guidSHLMainMenu" id="IDM_VS_MENU_EDIT" />
+      </Group>
+
+      <!-- "All" sits in its own group so a separator sets it apart from the three individual switches. -->
+      <Group guid="guidMuteCommentsCmdSet" id="MenuAllGroup" priority="0x0100">
+        <Parent guid="guidMuteCommentsCmdSet" id="HideCommentsMenu" />
+      </Group>
+      <Group guid="guidMuteCommentsCmdSet" id="MenuKindsGroup" priority="0x0200">
+        <Parent guid="guidMuteCommentsCmdSet" id="HideCommentsMenu" />
+      </Group>
+      <Group guid="guidMuteCommentsCmdSet" id="ToolbarAllGroup" priority="0x0100">
+        <Parent guid="guidMuteCommentsCmdSet" id="HideCommentsToolbar" />
+      </Group>
+      <Group guid="guidMuteCommentsCmdSet" id="ToolbarKindsGroup" priority="0x0200">
+        <Parent guid="guidMuteCommentsCmdSet" id="HideCommentsToolbar" />
+      </Group>
+    </Groups>
+
+    <!--
+      A checked (latched) button means that kind of comment is currently hidden.
+      ButtonText is what the toolbar shows; MenuText is the longer label used in Edit > Mute Comments.
+      The buttons are parented to the menu groups here and placed on the toolbar by CommandPlacements below.
+    -->
+    <Buttons>
+      <Button guid="guidMuteCommentsCmdSet" id="cmdidToggleAllComments" priority="0x0100" type="Button">
+        <Parent guid="guidMuteCommentsCmdSet" id="MenuAllGroup" />
+        <CommandFlag>TextOnly</CommandFlag>
+        <Strings>
+          <ButtonText>All</ButtonText>
+          <MenuText>All Comments</MenuText>
+          <ToolTipText>Hide or show all comments</ToolTipText>
+          <CommandName>ToggleAllCommentHiding</CommandName>
+          <CanonicalName>.Edit.ToggleAllCommentHiding</CanonicalName>
+          <LocCanonicalName>.Edit.ToggleAllCommentHiding</LocCanonicalName>
+        </Strings>
+      </Button>
+      <Button guid="guidMuteCommentsCmdSet" id="cmdidToggleLineComments" priority="0x0100" type="Button">
+        <Parent guid="guidMuteCommentsCmdSet" id="MenuKindsGroup" />
+        <CommandFlag>TextOnly</CommandFlag>
+        <Strings>
+          <ButtonText>//</ButtonText>
+          <MenuText>Line Comments  //</MenuText>
+          <ToolTipText>Hide or show line comments</ToolTipText>
+          <CommandName>ToggleLineCommentHiding</CommandName>
+          <CanonicalName>.Edit.ToggleLineCommentHiding</CanonicalName>
+          <LocCanonicalName>.Edit.ToggleLineCommentHiding</LocCanonicalName>
+        </Strings>
+      </Button>
+      <Button guid="guidMuteCommentsCmdSet" id="cmdidToggleBlockComments" priority="0x0200" type="Button">
+        <Parent guid="guidMuteCommentsCmdSet" id="MenuKindsGroup" />
+        <CommandFlag>TextOnly</CommandFlag>
+        <Strings>
+          <ButtonText>/* */</ButtonText>
+          <MenuText>Block Comments  /* */</MenuText>
+          <ToolTipText>Hide or show block comments</ToolTipText>
+          <CommandName>ToggleBlockCommentHiding</CommandName>
+          <CanonicalName>.Edit.ToggleBlockCommentHiding</CanonicalName>
+          <LocCanonicalName>.Edit.ToggleBlockCommentHiding</LocCanonicalName>
+        </Strings>
+      </Button>
+      <Button guid="guidMuteCommentsCmdSet" id="cmdidToggleDocComments" priority="0x0300" type="Button">
+        <Parent guid="guidMuteCommentsCmdSet" id="MenuKindsGroup" />
+        <CommandFlag>TextOnly</CommandFlag>
+        <Strings>
+          <ButtonText>///</ButtonText>
+          <MenuText>XML Doc Comments  ///</MenuText>
+          <ToolTipText>Hide or show XML doc comments</ToolTipText>
+          <CommandName>ToggleXmlDocCommentHiding</CommandName>
+          <CanonicalName>.Edit.ToggleXmlDocCommentHiding</CanonicalName>
+          <LocCanonicalName>.Edit.ToggleXmlDocCommentHiding</LocCanonicalName>
+        </Strings>
+      </Button>
+    </Buttons>
+  </Commands>
+
+  <CommandPlacements>
+    <CommandPlacement guid="guidMuteCommentsCmdSet" id="cmdidToggleAllComments" priority="0x0100">
+      <Parent guid="guidMuteCommentsCmdSet" id="ToolbarAllGroup" />
+    </CommandPlacement>
+    <CommandPlacement guid="guidMuteCommentsCmdSet" id="cmdidToggleLineComments" priority="0x0100">
+      <Parent guid="guidMuteCommentsCmdSet" id="ToolbarKindsGroup" />
+    </CommandPlacement>
+    <CommandPlacement guid="guidMuteCommentsCmdSet" id="cmdidToggleBlockComments" priority="0x0200">
+      <Parent guid="guidMuteCommentsCmdSet" id="ToolbarKindsGroup" />
+    </CommandPlacement>
+    <CommandPlacement guid="guidMuteCommentsCmdSet" id="cmdidToggleDocComments" priority="0x0300">
+      <Parent guid="guidMuteCommentsCmdSet" id="ToolbarKindsGroup" />
+    </CommandPlacement>
+  </CommandPlacements>
+
+  <!-- Show the toolbar whenever a text editor is active, the way the built-in Text Editor toolbar behaves. -->
+  <VisibilityConstraints>
+    <VisibilityItem guid="guidMuteCommentsCmdSet" id="HideCommentsToolbar" context="guidTextEditor" />
+  </VisibilityConstraints>
+
+  <!--
+    Numpad shortcuts, scoped to the text editor. The three chords are the ones the original NoComment
+    extension used:
+      Ctrl+Num /, Num /   line comments
+      Ctrl+Num /, Num *   block comments
+      Ctrl+Num *, Num *   doc comments
+      Ctrl+Shift+Num -    all comments
+    Each chord is registered with and without Ctrl held for the second key. None of these keys is
+    bound to anything else in a default Visual Studio 2026.
+  -->
+  <KeyBindings>
+    <KeyBinding guid="guidMuteCommentsCmdSet" id="cmdidToggleLineComments" editor="guidTextEditor"
+                key1="VK_DIVIDE" mod1="Control" key2="VK_DIVIDE" />
+    <KeyBinding guid="guidMuteCommentsCmdSet" id="cmdidToggleLineComments" editor="guidTextEditor"
+                key1="VK_DIVIDE" mod1="Control" key2="VK_DIVIDE" mod2="Control" />
+
+    <KeyBinding guid="guidMuteCommentsCmdSet" id="cmdidToggleBlockComments" editor="guidTextEditor"
+                key1="VK_DIVIDE" mod1="Control" key2="VK_MULTIPLY" />
+    <KeyBinding guid="guidMuteCommentsCmdSet" id="cmdidToggleBlockComments" editor="guidTextEditor"
+                key1="VK_DIVIDE" mod1="Control" key2="VK_MULTIPLY" mod2="Control" />
+
+    <KeyBinding guid="guidMuteCommentsCmdSet" id="cmdidToggleDocComments" editor="guidTextEditor"
+                key1="VK_MULTIPLY" mod1="Control" key2="VK_MULTIPLY" />
+    <KeyBinding guid="guidMuteCommentsCmdSet" id="cmdidToggleDocComments" editor="guidTextEditor"
+                key1="VK_MULTIPLY" mod1="Control" key2="VK_MULTIPLY" mod2="Control" />
+
+    <KeyBinding guid="guidMuteCommentsCmdSet" id="cmdidToggleAllComments" editor="guidTextEditor"
+                key1="VK_SUBTRACT" mod1="Control Shift" />
+  </KeyBindings>
+
+  <Symbols>
+    <GuidSymbol name="guidMuteCommentsPackage" value="{5d0c6a0e-8b7f-4b63-9a3e-2f7d1c9e4a51}" />
+    <GuidSymbol name="guidTextEditor" value="{8B382828-6202-11D1-8870-0000F87579D2}" />
+    <GuidSymbol name="guidMuteCommentsCmdSet" value="{b3f1e9a4-6c2d-4e58-8f0a-7d4b2c6e1f93}">
+      <IDSymbol name="EditMenuGroup" value="0x1020" />
+      <IDSymbol name="HideCommentsMenu" value="0x1030" />
+      <IDSymbol name="MenuKindsGroup" value="0x1040" />
+      <IDSymbol name="MenuAllGroup" value="0x1050" />
+      <IDSymbol name="HideCommentsToolbar" value="0x1060" />
+      <IDSymbol name="ToolbarAllGroup" value="0x1070" />
+      <IDSymbol name="ToolbarKindsGroup" value="0x1080" />
+      <IDSymbol name="cmdidToggleDocComments" value="0x0100" />
+      <IDSymbol name="cmdidToggleLineComments" value="0x0101" />
+      <IDSymbol name="cmdidToggleBlockComments" value="0x0102" />
+      <IDSymbol name="cmdidToggleAllComments" value="0x0103" />
+    </GuidSymbol>
+  </Symbols>
+</CommandTable>
