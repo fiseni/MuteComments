@@ -4,6 +4,7 @@
     <File Path=".gitattributes" />
     <File Path=".gitignore" />
     <File Path="clean.sh" />
+    <File Path="LICENSE.txt" />
     <File Path="nuget.config" />
     <File Path="README.md" />
   </Folder>
