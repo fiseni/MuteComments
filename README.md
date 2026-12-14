@@ -65,6 +65,15 @@ Output: `src\MuteComments\bin\Release\net472\MuteComments.vsix`
 
 ## Install
 
+The easiest way is from the Visual Studio Marketplace, which also keeps the extension up to date:
+
+- In Visual Studio, open `Extensions > Manage Extensions`, search for **Mute Comments** and install it, or
+- get it from the [Marketplace page](https://marketplace.visualstudio.com/items?itemName=Pozitron.MuteComments).
+
+Restart Visual Studio when asked.
+
+### From a local build
+
 Close Visual Studio and double-click the `.vsix`. Installing a newer version over an older one upgrades it.
 
 To try a build without touching your normal setup, install it into the experimental instance instead and
