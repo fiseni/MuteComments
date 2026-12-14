@@ -68,6 +68,7 @@
   <ItemGroup>
     <Content Include="$(MSBuildThisFileDirectory)../../icon.png" Visible="false" />
     <Content Include="$(MSBuildThisFileDirectory)../../preview.png" Visible="false" />
+    <Content Include="$(MSBuildThisFileDirectory)../../LICENSE.txt" Visible="false" />
   </ItemGroup>
 
 </Project>

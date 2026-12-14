@@ -1,8 +1,8 @@
-# Draws the extension icon and writes src\icon.png (128 px, shown in the
+# Draws the extension icon and writes icon.png (128 px, shown in the
 # extension list) and preview.png (200 px, shown on the details page / Marketplace).
 # Run again after changing the design; -SheetPath also writes a contact sheet for checking small sizes.
 param(
-    [string]$OutDir = (Join-Path $PSScriptRoot '..\src'),
+    [string]$OutDir = (Join-Path $PSScriptRoot '..'),
     [string]$SheetPath,
     [switch]$Ring
 )
